@@ -4,6 +4,7 @@ import sqlite3
 from database import create_tables, connect
 from PIL import Image, ImageTk
 import os
+import sys
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer
 from reportlab.lib.styles import getSampleStyleSheet
 from reportlab.lib.pagesizes import A4
@@ -13,6 +14,14 @@ from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import Table, TableStyle
 from reportlab.lib import colors
 
+def resource_path(relative_path):
+    """Get the correct file path in development and PyInstaller EXE."""
+    try:
+        base_path = sys._MEIPASS
+    except AttributeError:
+        base_path = os.path.dirname(os.path.abspath(__file__))
+
+    return os.path.join(base_path, relative_path)
     
 # Create tables if not exist
 create_tables()
@@ -1170,6 +1179,7 @@ def open_sales_entry():
             customer_phone = customer_info["phone"] or ""
             customer_address = customer_info["address"] or ""
 
+        logo_path = resource_path("logo.png").replace(os.sep, "/")
 
         html = f"""
         <html>
@@ -1233,9 +1243,9 @@ def open_sales_entry():
 
             <!-- LOGO -->
             <div class="center" style="margin-bottom: 5px;">
-                <img src="logo.png"
+                <img src="file:///{logo_path}" class="logo"
                     alt="কৃষি বিতান"
-                    style="width: 65px; height: auto; object-fit: contain;">
+                    style="width: 65px; height: auto; object-fit: contain;">                
             </div>
 
             <!-- TITLE -->
@@ -2440,21 +2450,18 @@ def open_customer_payment():
         # Format saved payment date
         payment_date = payment["date"]
 
-        # Generate Bangla date if your existing function accepts datetime
-        try:
-            date_obj = datetime.strptime(
-                payment_date,
-                "%Y-%m-%d %H:%M:%S"
-            )
-            date_bn = bangla_date(date_obj)
-        except:
-            date_bn = payment_date
-
         # Logo path
-        logo_path = os.path.join(
-            os.path.dirname(__file__),
-            "logo.png"
-        ).replace(os.sep, "/")
+        # logo_path = os.path.join(
+        #     os.path.dirname(__file__),
+        #     "logo.png"
+        # ).replace(os.sep, "/")
+
+        logo_path = resource_path("logo.png").replace(os.sep, "/")
+        
+
+        # Current system date and time
+        date_now = datetime.now()
+        date_bn = bangla_date(date_now)
 
         html = f"""
         <!DOCTYPE html>
@@ -2991,16 +2998,17 @@ def open_stock_report():
 
 # -------- Main Window --------
 
-APP_VERSION = "v1.1"
+APP_VERSION = "v1.3"
 
 root = tk.Tk()
-root.title("কৃষি বিতান -- Version v1.1")
+root.title("কৃষি বিতান -- Version v1.3")
 root.geometry("1050x700")
 
 # Application Window Icon
-logo_path = os.path.join(os.path.dirname(__file__), "logo.png")
+# logo_path = os.path.join(os.path.dirname(__file__), "logo.png")
+logo_path = resource_path("logo.png").replace(os.sep, "/")
 
-app_icon = ImageTk.PhotoImage(file=logo_path)
+app_icon = ImageTk.PhotoImage(file=resource_path("logo.png"))
 root.iconphoto(True, app_icon)
 
 
@@ -3073,8 +3081,9 @@ header_label.pack(pady=5)
 
 #------------------SIDEBAR DESIGN-------------------------
 
+
 # Logo
-logo_path = os.path.join(os.path.dirname(__file__), "logo.png")
+logo_path = resource_path("logo.png")
 
 logo_image = Image.open(logo_path)
 logo_image.thumbnail((130, 130))
@@ -3084,6 +3093,7 @@ logo_photo = ImageTk.PhotoImage(logo_image)
 logo_label = ttk.Label(sidebar, image=logo_photo)
 logo_label.pack(pady=(20, 5))
 logo_label.image = logo_photo
+
 
 # Shop Name
 ttk.Label(

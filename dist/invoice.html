@@ -1,0 +1,151 @@
+
+        <html>
+        <head>
+            <meta charset="utf-8">
+            <style>
+                body {
+                    font-family: Arial, sans-serif;
+                    width: 300px;
+                    margin: auto;
+                }
+
+                .center { text-align: center; }
+                .right { text-align: right; }
+                .row {
+                    display: flex;
+                    justify-content: space-between;
+                    font-size: 12px;
+                }
+
+                .title {
+                    font-weight: bold;
+                    font-size: 18px;
+                }
+
+                .small {
+                    font-size: 12px;
+                }
+
+                table {
+                    width: 100%;
+                    border-collapse: collapse;
+                    margin-top: 10px;
+                }
+
+                th, td {
+                    border-bottom: 1px dashed black;
+                    padding: 4px;
+                    font-size: 12px;
+                }
+
+                .summary td {
+                    border: none;
+                }
+
+                .print-btn {
+                    margin-top: 15px;
+                    width: 100%;
+                    padding: 8px;
+                    font-size: 14px;
+                    cursor: pointer;
+                }
+
+                @media print {
+                    .print-btn { display: none; }
+                }
+            </style>
+        </head>
+
+        <body>
+
+            <!-- LOGO -->
+            <div class="center" style="margin-bottom: 5px;">
+                <img src="file:///C:/Users/Rajoo/AppData/Local/Temp/_MEI98202/logo.png" class="logo"
+                    alt="কৃষি বিতান"
+                    style="width: 65px; height: auto; object-fit: contain;">                
+            </div>
+
+            <!-- TITLE -->
+
+            <div class="center small">বিসমিল্লাহির রহমানির রহিম</div>
+            <div class="center title">কৃষি বিতান</div>
+            <div class="center small">দাড়াইল দিঘী মোড়, দিনাজপুর সদর, দিনাজপুর।</div>
+            <div class="center small">সার, বালাই নাশক,বীজ ও যাবতীয় কৃষিপণ্য বিক্রেতা।</div>
+
+            <!-- OWNER + PHONE -->
+            <div class="row">
+                <div>প্রোঃ মোঃ মোর্শেদ হারিসুল আলম</div>
+                <div>ফোন: ০১৭১৭২৯০০১৯</div>
+            </div>
+
+            <hr>
+
+            <!-- INVOICE INFO -->
+            <div class="row">
+                <div>Invoice: INV20261209211921</div>
+                <div class="right">৯ ডিসেম্বর ২০২৬, ০৯:১৯ অপরাহ্ণ</div>
+            </div>
+
+            <div>গ্রাহক: 3 - রিয়াজুল ইসলাম</div>
+            <div class="small">মোবাইল: ০১৭৬২৯৩৭৬৯৮</div>
+            <div class="small">ঠিকানা: জুম্মাপাড়া,দাড়াইল</div>
+
+            <!-- ITEMS -->
+            <table>
+                <tr>
+                    <th>পণ্যের বিবরণ</th>
+                    <th>পরিমাণ</th>
+                    <th class="right">দর</th>
+                    <th class="right">টাকা</th>
+                </tr>                
+        
+                <tr>
+                    <td>ওয়ান প্লাস ১০০ মি. লি.</td>
+                    <td>১</td>
+                    <td class="right">১.০</td>
+                    <td class="right">১.০</td>
+                </tr>
+            
+            </table>
+
+            <hr>
+
+            <!-- SUMMARY -->
+            <table class="summary">
+               
+                <tr>
+                    <td>মোট</td>
+                    <td class="right">১.০</td>
+                </tr>
+
+                <tr>
+                    <td>পূর্বের বকেয়া</td>
+                    <td class="right">৫০১১০.০</td>
+                </tr>
+
+                <tr>
+                    <td><b>সর্বমোট</b></td>
+                    <td class="right"><b>৫০১১১.০</b></td>
+                </tr>
+
+                <tr>
+                    <td>জমা</td>                    
+                    <td class="right">০.০</td>
+                </tr>
+
+                <tr>
+                    <td><b>বর্তমান বকেয়া</b></td>
+                    <td class="right"><b>৫০১১১.০</b></td>
+                </tr>
+            </table>
+
+            <hr>
+
+            <div class="center small">ধন্যবাদ! আবার আসবেন।</div>
+
+            <!-- PRINT BUTTON -->
+            <button class="print-btn" onclick="window.print()">🖨️ Print</button>
+
+        </body>
+        </html>
+        
